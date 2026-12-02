@@ -119,9 +119,9 @@ a photo still decoding never flashes white; the masterplan decodes a building's 
   doc's "Children's Playground", which wrapped letter by letter; Arabic "منطقة الألعاب"; the client's
   wording), Water Fountain, Padel Court, Green Area, Basketball and Volleyball Court. Each has its
   Figma box per language (`labelEn` / `labelAr`, physical: Arabic boxes mostly keep the English right
-  edge, Water Fountain sits lower); the copper pill is exactly the box wide. Other
-  names in `AppStrings.amenity` per the content doc (Figma's Arabic "نافورة مياه", "ملعب البادل",
-  "المنطقة الخضراء" differ from it); tapping one opens its kind's photo in `ImageModal`,
+  edge, Water Fountain sits lower); the copper pill is exactly the box wide. Names in
+  `AppStrings.amenity`; the Arabic ones follow Figma, not the content doc (the client's choice:
+  "نافورة مياه", "ملعب البادل", "المنطقة الخضراء", "منطقة الألعاب"); tapping one opens its kind's photo in `ImageModal`,
   one photo per `AmenityKind` = `assets/images/masterplan/amenities/<kind id>.jpg`, the client's
   3840x2160 renders sent in chat). Tapping a building's outline or id label opens it. Figma's
   Amenities nav tab is hidden in the frame, so it is not built. Types/counts
