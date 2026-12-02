@@ -519,10 +519,7 @@ class AppStrings {
 
   /// Masterplan amenity label, e.g. "Green Area 4"; [kind] is an
   /// `AmenityKind` name.
-  String amenity(String kind, int? number) {
-    final name = _values['amenity_$kind']!;
-    return number == null ? name : '$name $number';
-  }
+  String amenity(String kind) => _values['amenity_$kind']!;
 }
 
 class _AppStringsDelegate extends LocalizationsDelegate<AppStrings> {

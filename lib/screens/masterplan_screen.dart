@@ -647,7 +647,7 @@ class _MapCanvasState extends State<_MapCanvas> with SingleTickerProviderStateMi
   /// (`Amenities/<id>` of the player experience, with the label's name).
   void _openAmenity(MasterplanAmenity a) {
     final strings = AppStrings.of(context);
-    String title(AppStrings s) => s.amenity(a.kind.name, a.number);
+    String title(AppStrings s) => s.amenity(a.kind.name);
     ImageModal.open(
       context,
       images: [
@@ -681,16 +681,15 @@ class _MapCanvasState extends State<_MapCanvas> with SingleTickerProviderStateMi
             ),
             // Amenities sit under the buildings (which win where they overlap);
             // tapping a label shows its photo.
+            // Figma's boxes are physical (the map does not mirror); the pill is centred on its
+            // box, which may be a little taller or shorter than the text needs.
             for (final a in masterplanAmenities)
-              Positioned(
-                left: a.center.dx - 100,
-                top: a.center.dy - 50,
-                width: 200,
-                height: 100,
+              Positioned.fromRect(
+                rect: (strings.isArabic ? a.labelAr : a.labelEn).inflate(30),
                 child: Center(
                   child: _AmenityLabel(
-                    label: strings.amenity(a.kind.name, a.number),
-                    width: strings.isArabic ? a.widthAr : a.widthEn,
+                    label: strings.amenity(a.kind.name),
+                    width: (strings.isArabic ? a.labelAr : a.labelEn).width,
                     onTap: () => _openAmenity(a),
                   ),
                 ),
@@ -797,7 +796,8 @@ class _AmenityLabel extends StatelessWidget {
       child: BackdropFilter.grouped(
         filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
         child: Container(
-          constraints: BoxConstraints(maxWidth: width),
+          // Figma's pill is exactly its label box wide.
+          width: width,
           // Figma pads 16 all round; 10 at the sides leaves room for the content
           // doc's longer names in the Figma widths.
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 16),

@@ -45,18 +45,20 @@ void main() {
 
   testWidgets('tapping an amenity opens its photo over a frosted backdrop', (tester) async {
     await pumpMasterplan(tester);
-    await tester.tap(find.text('Padel Court 2'));
+    // One label per amenity.
+    expect(find.text('Padel Court'), findsOneWidget);
+    await tester.tap(find.text('Padel Court'));
     await settle(tester);
     expect(find.byType(ImageModal), findsOneWidget);
     expect(find.descendant(of: find.byType(ImageModal), matching: find.byType(ModalBackdrop)), findsOneWidget);
     expect(
-      find.descendant(of: find.byType(ImageModal), matching: find.text('Padel Court 2')),
+      find.descendant(of: find.byType(ImageModal), matching: find.text('Padel Court')),
       findsOneWidget,
     );
     expect(PlayerConnection.instance.mirroredModal, {
       'kind': 'amenity',
       'id': 'padel_court',
-      'title': 'Padel Court 2',
+      'title': 'Padel Court',
       'locale': 'en',
     });
 

@@ -114,9 +114,14 @@ a photo still decoding never flashes white; the masterplan decodes a building's 
   as in Figma (a dark-text variant was tried and dropped by the client). The image cache is raised to 400 MB in `main()` so the ~133 MB decoded map stays cached. `lib/data/masterplan_data.dart` holds the Figma
   placement: `masterplanBuildings` (22, real ids A01..A05 / B01..B15 / C01 / C02, each an orange
   traced outline `OutlineShape` + id label box; B08 and A05 share Figma's Vector 67, one
-  sub-path each) and `masterplanAmenities` (Green Area 1-9, Play Area 1-7 (QA: not the content
-  doc's "Children's Playground", which wrapped letter by letter; Arabic "منطقة الألعاب"; the client's wording), Padel Court 1-3, Water Fountain, Basketball and Volleyball Court: copper pills,
-  names in `AppStrings.amenity` per the content doc; tapping one opens its kind's photo in `ImageModal`,
+  sub-path each) and `masterplanAmenities`: one label per amenity (the client's update, Figma
+  648:1892 en / 872:1102 ar; the earlier numbered duplicates are gone): Play Area (QA: not the content
+  doc's "Children's Playground", which wrapped letter by letter; Arabic "منطقة الألعاب"; the client's
+  wording), Water Fountain, Padel Court, Green Area, Basketball and Volleyball Court. Each has its
+  Figma box per language (`labelEn` / `labelAr`, physical: Arabic boxes mostly keep the English right
+  edge, Water Fountain sits lower); the copper pill is exactly the box wide. Other
+  names in `AppStrings.amenity` per the content doc (Figma's Arabic "نافورة مياه", "ملعب البادل",
+  "المنطقة الخضراء" differ from it); tapping one opens its kind's photo in `ImageModal`,
   one photo per `AmenityKind` = `assets/images/masterplan/amenities/<kind id>.jpg`, the client's
   3840x2160 renders sent in chat). Tapping a building's outline or id label opens it. Figma's
   Amenities nav tab is hidden in the frame, so it is not built. Types/counts

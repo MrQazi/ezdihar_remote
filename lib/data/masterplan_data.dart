@@ -16,8 +16,8 @@ class MasterplanBuilding {
 }
 
 /// Amenity kinds labelled on the masterplan; the names are in `AppStrings`.
-/// Each kind has one photo (the client's 3840x2160 render), shown when one of
-/// its labels is tapped.
+/// Each kind has one label and one photo (the client's 3840x2160 render), shown
+/// when its label is tapped.
 enum AmenityKind {
   greenArea('green_area'),
   playArea('play_area'),
@@ -33,16 +33,14 @@ enum AmenityKind {
   String get photo => 'assets/images/masterplan/amenities/$id.jpg';
 }
 
-/// An amenity label: kind, number (null when unnumbered), the label's centre,
-/// and its width in Figma (English 648:1892, Arabic 648:1344).
+/// An amenity's label: its kind and the label's box in Figma, English 648:1892 and Arabic
+/// 872:1102 (the Arabic boxes mostly keep the English right edge and differ in width).
 class MasterplanAmenity {
-  const MasterplanAmenity(this.kind, this.number, this.center, this.widthEn, this.widthAr);
+  const MasterplanAmenity(this.kind, this.labelEn, this.labelAr);
 
   final AmenityKind kind;
-  final int? number;
-  final Offset center;
-  final double widthEn;
-  final double widthAr;
+  final Rect labelEn;
+  final Rect labelAr;
 }
 
 /// Size of the masterplan frame everything is placed on.
@@ -75,28 +73,11 @@ const masterplanBuildings = [
   MasterplanBuilding('B15', OutlineShape(43.5, 594.5, 'M 29.5 80.5 L 13 59.5 L 0 32.5 L 66.5 0 L 85 23 L 94 44.5 L 29.5 80.5 Z'), Rect.fromLTWH(57, 595, 53, 24)),
 ];
 
+/// One label per amenity (the client's update: no more numbered duplicates).
 const masterplanAmenities = [
-  MasterplanAmenity(AmenityKind.greenArea, 1, Offset(1845.5, 487), 77, 84),
-  MasterplanAmenity(AmenityKind.greenArea, 2, Offset(1621, 491), 78, 86),
-  MasterplanAmenity(AmenityKind.greenArea, 3, Offset(1431, 492), 78, 88),
-  MasterplanAmenity(AmenityKind.greenArea, 4, Offset(1052, 474), 76, 88),
-  MasterplanAmenity(AmenityKind.greenArea, 5, Offset(790.5, 467), 75, 85),
-  MasterplanAmenity(AmenityKind.greenArea, 6, Offset(581.5, 495), 79, 87),
-  MasterplanAmenity(AmenityKind.greenArea, 7, Offset(443.5, 543), 77, 87),
-  MasterplanAmenity(AmenityKind.greenArea, 8, Offset(312.5, 603), 73, 86),
-  MasterplanAmenity(AmenityKind.greenArea, 9, Offset(148.5, 675), 77, 89),
-  // "Play Area" as in Figma (QA: the content doc's "Children's Playground" wrapped letter by
-  // letter); 82 wide (4 and 5 just touch).
-  MasterplanAmenity(AmenityKind.playArea, 1, Offset(1754.5, 487), 82, 78),
-  MasterplanAmenity(AmenityKind.playArea, 2, Offset(1530, 491), 82, 80),
-  MasterplanAmenity(AmenityKind.playArea, 3, Offset(1337, 492), 82, 82),
-  MasterplanAmenity(AmenityKind.playArea, 4, Offset(961, 474), 82, 83),
-  MasterplanAmenity(AmenityKind.playArea, 5, Offset(879, 467), 82, 80),
-  MasterplanAmenity(AmenityKind.playArea, 6, Offset(366.5, 547), 82, 83),
-  MasterplanAmenity(AmenityKind.playArea, 7, Offset(239.5, 646), 82, 83),
-  MasterplanAmenity(AmenityKind.padelCourt, 1, Offset(1243, 392), 84, 84),
-  MasterplanAmenity(AmenityKind.padelCourt, 2, Offset(1160.5, 392), 81, 81),
-  MasterplanAmenity(AmenityKind.padelCourt, 3, Offset(536.5, 366), 79, 79),
-  MasterplanAmenity(AmenityKind.waterFountain, null, Offset(1202.5, 499), 89, 89),
-  MasterplanAmenity(AmenityKind.sportsCourt, null, Offset(686.5, 483), 123, 123),
+  MasterplanAmenity(AmenityKind.playArea, Rect.fromLTWH(334, 540, 86, 40), Rect.fromLTWH(314, 540, 106, 40)),
+  MasterplanAmenity(AmenityKind.waterFountain, Rect.fromLTWH(1159, 339, 89, 54), Rect.fromLTWH(1154, 371, 89, 40)),
+  MasterplanAmenity(AmenityKind.padelCourt, Rect.fromLTWH(477, 347, 100, 40), Rect.fromLTWH(481, 347, 96, 40)),
+  MasterplanAmenity(AmenityKind.greenArea, Rect.fromLTWH(1564, 478, 96, 40), Rect.fromLTWH(1541, 478, 119, 40)),
+  MasterplanAmenity(AmenityKind.sportsCourt, Rect.fromLTWH(625, 456, 123, 54), Rect.fromLTWH(625, 456, 123, 54)),
 ];
