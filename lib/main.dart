@@ -36,7 +36,12 @@ Future<void> main() async {
   }
   prepareLeads();
   storageAccess.addListener(prepareLeads);
-  runApp(MyApp(localeController: await LocaleController.load(), storageAccess: storageAccess));
+  final localeController = await LocaleController.load();
+  // The main screen shows its hero images in the app's language.
+  void mirrorLocale() => PlayerConnection.instance.setLocale(localeController.locale.languageCode);
+  mirrorLocale();
+  localeController.addListener(mirrorLocale);
+  runApp(MyApp(localeController: localeController, storageAccess: storageAccess));
 }
 
 final _navigatorKey = GlobalKey<NavigatorState>();
