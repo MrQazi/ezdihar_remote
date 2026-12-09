@@ -92,6 +92,16 @@ class PlayerConnection extends ChangeNotifier {
     send('StartState', state);
   }
 
+  String? _locale;
+
+  /// Tells the player the app's language (`en` / `ar`), so the main screen shows its hero
+  /// images in it. Repeats are dropped; re-sent after every reconnect.
+  void setLocale(String languageCode) {
+    if (_locale == languageCode) return;
+    _locale = languageCode;
+    send('SetLocale', {'locale': languageCode});
+  }
+
   /// Opens (or updates) the main screen's modal: `{'kind': 'gallery', 'id': ...}` or
   /// `{'kind': 'brochure', 'page': n}`.
   void showModal(Map<String, Object?> modal) {
@@ -109,6 +119,7 @@ class PlayerConnection extends ChangeNotifier {
 
   /// Brings a (re)connected player to this app's current state and modal.
   void _resync() {
+    if (_locale != null) send('SetLocale', {'locale': _locale});
     if (_state != null) send('StartState', _state);
     _modal == null ? send('HideModal') : send('ShowModal', _modal);
   }
