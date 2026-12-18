@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
 enum PlayerStatus { disconnected, connecting, connected }
@@ -26,6 +27,10 @@ class PlayerConnection extends ChangeNotifier {
   static const _key = 'player_url';
   static const _connectTimeout = Duration(seconds: 5);
   static const _maxRetryDelay = Duration(seconds: 30);
+
+  /// The link is pinged this often; a player that stops answering (closed, crashed, off the
+  /// network) drops the link within about twice this, instead of showing connected forever.
+  static const _pingInterval = Duration(seconds: 3);
 
   /// App-wide link. Replaced by [load] before `runApp`; tests get an idle one.
   static PlayerConnection instance = PlayerConnection._(null, null);
@@ -136,7 +141,7 @@ class PlayerConnection extends ChangeNotifier {
     await _close();
     _setStatus(PlayerStatus.connecting);
 
-    final channel = WebSocketChannel.connect(url);
+    final WebSocketChannel channel = IOWebSocketChannel.connect(url, pingInterval: _pingInterval);
     _channel = channel;
     try {
       await channel.ready.timeout(_connectTimeout);
