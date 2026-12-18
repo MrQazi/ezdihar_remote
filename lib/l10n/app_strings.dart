@@ -83,9 +83,6 @@ class AppStrings {
     'restartConfirmTitle': 'Restart the experience?',
     'restartConfirmBody': 'You will return to the start screen.',
     'cancel': 'Cancel',
-    'stillThereTitle': 'Still there?',
-    'stillThereBody': 'Returning to the start in {s}s',
-    'stillHere': "I'm here",
     'bedrooms': '{n} Bedroom',
     'previousFloor': 'Floor above',
     'nextFloor': 'Floor below',
@@ -256,9 +253,6 @@ class AppStrings {
     'restartConfirmTitle': 'إعادة التجربة؟',
     'restartConfirmBody': 'ستعود إلى الشاشة الرئيسية.',
     'cancel': 'إلغاء',
-    'stillThereTitle': 'هل ما زلت هنا؟',
-    'stillThereBody': 'العودة إلى البداية خلال {s} ث',
-    'stillHere': 'أنا هنا',
     'bedrooms': '{n} غرف نوم',
     'previousFloor': 'الطابق الأعلى',
     'nextFloor': 'الطابق الأسفل',
@@ -426,8 +420,6 @@ class AppStrings {
   String get restartConfirmTitle => _values['restartConfirmTitle']!;
   String get restartConfirmBody => _values['restartConfirmBody']!;
   String get cancel => _values['cancel']!;
-  String get stillThereTitle => _values['stillThereTitle']!;
-  String get stillHere => _values['stillHere']!;
   String get previousFloor => _values['previousFloor']!;
   String get nextFloor => _values['nextFloor']!;
   String get scrollBack => _values['scrollBack']!;
@@ -479,7 +471,6 @@ class AppStrings {
 
   String matchCount(int n, int total) =>
       _values['matchCount']!.replaceAll('{n}', '$n').replaceAll('{total}', '$total');
-  String stillThereBody(int seconds) => _values['stillThereBody']!.replaceAll('{s}', '$seconds');
   String bedrooms(String n) => _values['bedrooms']!.replaceAll('{n}', n);
 
   String get compareApartment => _values['compareApartment']!;

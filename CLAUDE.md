@@ -218,7 +218,7 @@ a photo still decoding never flashes white; the masterplan decodes a building's 
   caption + "n / N" at the bottom, arrows / swipe / arrow keys when there are several, Esc closes);
   each `ModalImage` carries its main-screen modal. Used by masterplan gallery tiles (all 9 renders,
   opened at the tapped one) and amenity labels.
-- Every modal (brochure, image modal, restart dialog, idle prompt, register form, city landmark, compare)
+- Every modal (brochure, image modal, restart dialog, register form, city landmark, compare)
   sits on a frosted backdrop: the screen behind is blurred and darkened. Use `ModalBackdrop`
   (`lib/widgets/modal_backdrop.dart`, blur 16 + `AppColors.scrim`, takes no taps) for new ones.
 - Register Interest (Figma 41:3055 form, 100:17 thank-you; `lib/screens/register_interest_screen.dart`):
@@ -243,7 +243,7 @@ a photo still decoding never flashes white; the masterplan decodes a building's 
   `permission_handler`): Android 11+ needs "All files access" (`MANAGE_EXTERNAL_STORAGE`, the app's
   system settings page), Android 10 and below the storage permission (+ `requestLegacyExternalStorage`
   on 10). Until granted, `MyApp`'s builder shows `StorageAccessScreen` instead of the navigator (no
-  route, idle reset or main-screen state yet): where the leads go + "Allow access". Refused -> the app
+  route or main-screen state yet): where the leads go + "Allow access". Refused -> the app
   closes (`SystemNavigator.pop`) and asks again on the next open; after "Don't ask again" (Android
   10 and below) it opens the app's settings first. `MyApp(storageAccess: null)` skips the gate (tests).
 - Convention: every Restart button on a screen (this and future ones) ends in
@@ -252,9 +252,8 @@ a photo still decoding never flashes white; the masterplan decodes a building's 
   the thank-you screen restarts directly (it auto-restarts after 30s).
   Assets in `assets/images/building/`.
 - UX layer (added after the UX review):
-  - `IdleReset` (`lib/widgets/idle_reset.dart`, mounted in `MaterialApp.builder` with the app
-    `navigatorKey`): 90s without input off the first page -> "Still there?" 15s countdown ->
-    `popUntil(first)`. `LocaleFade` cross-fades on language change (state is kept).
+  - No idle timeout: the app stays where the visitor left it (the "Still there?" prompt was
+    removed at the client's request). `LocaleFade` cross-fades on language change (state is kept).
   - Masterplan: building id labels have a 48px-high touch target (and the outline is tappable), hover/press feedback, a first-visit
     pulse + "Tap a building" hint (`StatusChip`, gone after 12s or first interaction), and are
     dimmed and not tappable (`IgnorePointer`) when filtered out (building type, plus floor / size / availability select apartments:
@@ -350,7 +349,7 @@ Sizing / touch:
 
 Behaviour (not in Figma):
 - Storage access screen before the app (client's request: no access -> app closes).
-- `IdleReset` (90s + 15s countdown) and `LocaleFade`; thank-you screen auto-restart (30s) and toast
+- `LocaleFade`; thank-you screen auto-restart (30s) and toast
   auto-dismiss (8s); extra "Browse more units" button on the thank-you screen.
 - `confirmRestart` dialog before Restart on masterplan and building screens.
 - Masterplan: first-visit pulse + "Tap a building" hint chip, filter-driven dimming and

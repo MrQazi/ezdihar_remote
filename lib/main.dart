@@ -13,7 +13,6 @@ import 'services/ui_feedback.dart';
 import 'theme/app_colors.dart';
 import 'widgets/app_canvas.dart';
 import 'widgets/directional_page_transitions.dart';
-import 'widgets/idle_reset.dart';
 import 'widgets/locale_fade.dart';
 import 'widgets/mirror_state.dart';
 
@@ -52,7 +51,7 @@ class MyApp extends StatelessWidget {
   final LocaleController localeController;
 
   /// Until it is granted, [StorageAccessScreen] stands in for the whole app
-  /// (no navigator, so no screen, idle reset or main-screen state yet).
+  /// (no navigator, so no screen or main-screen state yet).
   /// Null: not needed (tests).
   final StorageAccess? storageAccess;
 
@@ -74,7 +73,7 @@ class MyApp extends StatelessWidget {
         child: LocaleFade(
           locale: locale,
           child: access == null || access.granted
-              ? IdleReset(navigatorKey: _navigatorKey, child: child!)
+              ? child!
               : StorageAccessScreen(access: access),
         ),
       ),
